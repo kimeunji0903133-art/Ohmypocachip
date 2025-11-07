@@ -1,0 +1,690 @@
+<!-- Save as ecocoin.html and open in your browser -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoCoin - 친환경 행동 보상 플랫폼</title>
+
+  <!-- Google Fonts (Korean-friendly, soft) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Simple icons (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg: #F6FBF9;
+      --card: #FFFFFF;
+      --muted: #7C8A89;
+      --accent: #77C9B7; /* mint */
+      --accent-2: #A6E3E9; /* soft blue */
+      --soft: #F1F8F6;
+      --glass: rgba(255,255,255,0.7);
+      --success: #9AD6A3;
+      --shadow: 0 6px 18px rgba(31,44,49,0.08);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Noto Sans KR", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(166,227,233,0.12), transparent 10%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(119,201,183,0.08), transparent 10%),
+        var(--bg);
+      color:#1F2C2B;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    /* Header */
+    header{
+      grid-column:1/-1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:6px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:20px;
+      box-shadow:var(--shadow);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px;margin-top:4px}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:var(--card);
+      border-radius:12px;
+      padding:8px 12px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(31,44,49,0.03);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;border:none;
+    }
+
+    /* Left column - user card, missions */
+    .left{
+      position:relative;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+
+    .user-card{
+      display:flex;gap:14px;align-items:center;
+    }
+    .avatar{
+      width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#E6F7F3,#F6FFF9);
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#2C6B5B;
+      border:1px solid rgba(44,107,91,0.06);
+    }
+    .user-info h2{margin:0;font-size:18px}
+    .user-info p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .points{
+      margin-top:12px;
+      display:flex;gap:8px;align-items:center;justify-content:space-between;
+    }
+    .points .big{font-size:26px;font-weight:800;color:#1F2C2B}
+    .progress{
+      height:10px;background:var(--soft);border-radius:999px;overflow:hidden;
+      flex:1;margin-left:10px;margin-right:8px;
+    }
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:40%}
+
+    .small-muted{font-size:12px;color:var(--muted)}
+
+    /* Missions */
+    .missions .mission{
+      display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:12px;background:#FBFFFE;
+      border:1px solid rgba(31,44,49,0.03);
+    }
+    .mission .icon{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#E8FFFA,#E6F7F3);display:flex;align-items:center;justify-content:center;font-size:18px;color:#2F6F5F;
+    }
+    .mission h4{margin:0;font-size:15px}
+    .mission p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .mission .btn-small{margin-left:auto;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;cursor:pointer;font-weight:700}
+    .mission .btn-small.secondary{background:#fff;color:var(--accent);border:1px solid rgba(31,44,49,0.04)}
+
+    /* Right column - main area */
+    .main{
+      min-height:600px;
+    }
+    .hero{
+      background:linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.6));
+      padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;gap:18px;align-items:center;justify-content:space-between;
+    }
+    .hero-left h3{margin:0;font-size:18px}
+    .hero-left p{margin:6px 0 0;color:var(--muted)}
+    .hero-right{display:flex;gap:10px;align-items:center}
+    .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+
+    /* 인증 영역 */
+    .upload-area{
+      padding:14px;border-radius:12px;background:linear-gradient(180deg,#FFFFFF, #F8FFFB);border:1px solid rgba(31,44,49,0.03);
+      display:flex;gap:12px;align-items:center;
+    }
+    .upload-preview{
+      width:120px;height:86px;border-radius:10px;background:linear-gradient(90deg,#F0FFF7,#FFFFFF);
+      display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border:1px dashed rgba(31,44,49,0.05);
+      overflow:hidden;
+    }
+    .upload-controls{flex:1}
+    .upload-controls input[type="file"]{display:none}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+
+    /* Shop */
+    .shop-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(31,44,49,0.03)}
+    .shop-item img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+    .shop-item .meta{font-size:13px;color:var(--muted)}
+    .shop-item .price{margin-left:auto;font-weight:700;color:#2F6F5F}
+
+    /* Leaderboard */
+    .leaderboard .row{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:10px;background:linear-gradient(180deg,#FFF,#FBFFFE);margin-top:8px}
+    .rank-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(90deg,#F3FFF7,#E6FFF0);display:flex;align-items:center;justify-content:center;font-weight:800;color:#2E6D58}
+
+    /* Footer small */
+    footer{grid-column:1/-1;margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:0 12px;}
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+      .hero{flex-direction:column;align-items:flex-start}
+      .card-grid{grid-template-columns:1fr}
+    }
+
+    /* tiny animations */
+    .fade-in{animation:fadeIn .5s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">EC</div>
+        <div>
+          <h1>EcoCoin</h1>
+          <p class="lead">작은 실천이 모여 큰 변화를 만듭니다 — 오늘 한 번의 친환경을 코인으로 보상받으세요</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="aboutBtn"><i class="fa fa-leaf"></i> 이용방법</button>
+        <button class="btn primary" id="loginBtn"><i class="fa fa-user"></i> 로그인 / 사용자 설정</button>
+      </div>
+    </header>
+
+    <!-- LEFT -->
+    <aside class="left">
+      <div class="card user-card-card card fade-in">
+        <div class="user-card">
+          <div class="avatar" id="avatar">E</div>
+          <div class="user-info">
+            <h2 id="userName">손님</h2>
+            <p id="userLevel" class="small-muted">새로운 에코니스트</p>
+
+            <div class="points" style="margin-top:10px">
+              <div style="display:flex;flex-direction:column">
+                <div class="small-muted">EcoCoin</div>
+                <div class="big" id="pointCount">0</div>
+              </div>
+              <div class="progress" title="진행도">
+                <i id="progressFill" style="width:10%"></i>
+              </div>
+              <div class="small-muted" id="nextGoal">다음 레벨까지 50코인</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card missions fade-in">
+        <h3 style="margin:0 0 8px 0">오늘의 미션</h3>
+
+        <!-- Mission templates -->
+        <div class="mission" data-mission-id="m1">
+          <div class="icon"><i class="fa fa-mug-saucer"></i></div>
+          <div>
+            <h4>다회용컵 사용하기</h4>
+            <p>카페에서 다회용컵을 사용하고 인증 사진을 올리면 <strong>+10 EcoCoin</strong></p>
+          </div>
+          <button class="btn-small" onclick="startMission('m1')">인증하기</button>
+        </div>
+
+        <div class="mission" data-mission-id="m2">
+          <div class="icon"><i class="fa fa-bus"></i></div>
+          <div>
+            <h4>대중교통 이용</h4>
+            <p>출퇴근/등교에 대중교통을 이용하고 인증하면 <strong>+12 EcoCoin</strong></p>
+          </div>
+          <button class="btn-small" onclick="startMission('m2')">인증하기</button>
+        </div>
+
+        <div class="mission" data-mission-id="m3">
+          <div class="icon"><i class="fa fa-recycle"></i></div>
+          <div>
+            <h4>재활용 분리배출</h4>
+            <p>분리배출 사진을 올리면 <strong>+8 EcoCoin</strong></p>
+          </div>
+          <button class="btn-small" onclick="startMission('m3')">인증하기</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn secondary" id="viewAllMissions" style="width:100%">미션 더 보기</button>
+        </div>
+      </div>
+
+      <div class="card leaderboard fade-in">
+        <h3 style="margin:0 0 8px 0">지역 리더보드</h3>
+        <div class="leaderboard-list" id="leaderboardList">
+          <!-- rows injected by JS -->
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="hero">
+        <div class="hero-left">
+          <h3>오늘 한 번의 친환경, 내일의 큰 변화</h3>
+          <p>사진 인증으로 코인을 받고 리워드·기부·지역 상점 쿠폰으로 교환하세요. 힐링되는 디자인, 느린 변화도 축하해요 🌿</p>
+        </div>
+        <div class="hero-right">
+          <div style="text-align:right">
+            <div class="small-muted">오늘의 목표</div>
+            <div style="font-weight:800;font-size:18px">3개의 미션</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload / 인증 영역 -->
+      <div class="card-grid" style="margin-top:18px">
+        <div class="card fade-in">
+          <h3 style="margin:0 0 10px 0">인증하기 (사진 업로드)</h3>
+          <div class="upload-area">
+            <div class="upload-preview" id="uploadPreview">미리보기</div>
+            <div class="upload-controls">
+              <div class="meta">선택한 미션: <strong id="currentMissionLabel">없음</strong></div>
+
+              <label class="btn" for="fileInput" id="chooseFileBtn"><i class="fa fa-camera"></i> 사진 선택</label>
+              <input id="fileInput" type="file" accept="image/*">
+
+              <div style="margin-top:8px;display:flex;gap:8px;">
+                <button class="btn primary" id="submitProofBtn">인증 제출</button>
+                <button class="btn" id="cancelProofBtn">취소</button>
+              </div>
+
+              <div class="small-muted" style="margin-top:8px">인증사진을 올리면 운영팀의 간단 확인 후 포인트가 지급됩니다. (데모: 자동 승인)</div>
+            </div>
+          </div>
+
+          <!-- Past proofs -->
+          <div style="margin-top:12px">
+            <h4 style="margin:6px 0">내 인증 기록</h4>
+            <div id="proofList" class="small-muted">아직 인증 기록이 없습니다.</div>
+          </div>
+        </div>
+
+        <!-- Shop -->
+        <div class="card fade-in">
+          <h3 style="margin:0 0 10px 0">리워드 상점</h3>
+
+          <div class="shop-item">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=60" alt="텀블러">
+            <div>
+              <div style="font-weight:700">제로웨이스트 텀블러 사용권</div>
+              <div class="meta">제휴 카페에서 사용 가능한 텀블러 쿠폰</div>
+            </div>
+            <div class="price">120 <span style="font-size:12px;color:var(--muted)">EC</span></div>
+            <button class="btn" style="margin-left:10px" onclick="redeem('텀블러 쿠폰',120)">교환</button>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="shop-item">
+            <img src="https://images.unsplash.com/photo-1514923990801-8b86f9f3b3b7?auto=format&fit=crop&w=400&q=60" alt="tree">
+            <div>
+              <div style="font-weight:700">나무 심기 기부(온라인)</div>
+              <div class="meta">기부로 탄소 흡수 활동 지원</div>
+            </div>
+            <div class="price">300 EC</div>
+            <button class="btn" style="margin-left:10px" onclick="redeem('나무 심기 기부',300)">기부</button>
+          </div>
+
+          <div style="height:14px"></div>
+          <div class="small-muted">* 실제 상점/기부 연동은 백엔드와 제휴가 필요합니다. 이 페이지는 프로토타입 데모입니다.</div>
+        </div>
+
+      </div>
+
+      <!-- More content: tips, stats -->
+      <div style="margin-top:14px" class="card fade-in">
+        <h3 style="margin:0 0 8px 0">에코 힐링 팁</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px;background:linear-gradient(180deg,#FFF,#F6FFFB);padding:12px;border-radius:10px">
+            <strong>짧은 샤워</strong>
+            <div class="small-muted" style="margin-top:6px">매일 3분만 줄여도 큰 물 절약이 돼요. 물 절약 = 에너지 절약</div>
+          </div>
+          <div style="flex:1;min-width:200px;background:linear-gradient(180deg,#FFF,#F6FFFB);padding:12px;border-radius:10px">
+            <strong>중고 거래</strong>
+            <div class="small-muted" style="margin-top:6px">불필요한 물건은 지역 커뮤니티에서 교환하면 자원 순환에 도움이 됩니다.</div>
+          </div>
+          <div style="flex:1;min-width:200px;background:linear-gradient(180deg,#FFF,#F6FFFB);padding:12px;border-radius:10px">
+            <strong>플랜트 케어</strong>
+            <div class="small-muted" style="margin-top:6px">베란다 작은 화분도 탄소 흡수와 마음 치유에 좋아요 🌱</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      EcoCoin — 작은 실천을 코인으로 보상합니다 · 데모 버전 (학생/개인용) · © 2025
+    </footer>
+  </div>
+
+  <script>
+    /***********************
+     * EcoCoin Demo Logic
+     * - localStorage-based user + points + proofs
+     * - simple mission flow
+     * - no backend: all actions are client-side
+     ***********************/
+
+    // default user state
+    const DEFAULT_USER = {
+      name: '손님',
+      points: 0,
+      proofs: [], // {id, missionId, fileDataURL, timestamp, pointsAwarded}
+      createdAt: Date.now(),
+    };
+
+    // mission definitions (id -> meta)
+    const MISSIONS = {
+      m1: {id:'m1', title:'다회용컵 사용하기', reward:10},
+      m2: {id:'m2', title:'대중교통 이용', reward:12},
+      m3: {id:'m3', title:'재활용 분리배출', reward:8}
+    };
+
+    // local keys
+    const LS_KEY = 'ecocoin_demo_user_v1';
+    const LS_LEADER = 'ecocoin_demo_leaderboard_v1';
+
+    // UI refs
+    const userNameEl = document.getElementById('userName');
+    const avatarEl = document.getElementById('avatar');
+    const pointCountEl = document.getElementById('pointCount');
+    const progressFillEl = document.getElementById('progressFill');
+    const nextGoalEl = document.getElementById('nextGoal');
+    const currentMissionLabel = document.getElementById('currentMissionLabel');
+    const uploadPreview = document.getElementById('uploadPreview');
+    const proofList = document.getElementById('proofList');
+    const leaderboardList = document.getElementById('leaderboardList');
+
+    // login modal (simple prompt)
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const name = prompt('사용자 이름을 입력하세요 (예: 은지 김)', getUser().name || '');
+      if(name && name.trim()){
+        const user = getUser();
+        user.name = name.trim();
+        saveUser(user);
+        renderUser();
+        // add to leaderboard (demo)
+        addToLeaderboard(user.name, user.points);
+      }
+    });
+
+    document.getElementById('aboutBtn').addEventListener('click', () => {
+      alert('EcoCoin 데모\n\n- 미션 인증(사진)을 업로드하면 자동으로 포인트가 지급됩니다 (데모는 자동 승인). \n- 포인트로 상점에서 교환하거나 기부할 수 있습니다.\n- 실제 운영 시에는 백엔드/제휴가 필요합니다.');
+    });
+
+    // choose mission action
+    window.startMission = function(missionId){
+      const mission = MISSIONS[missionId];
+      if(!mission) return;
+      currentMissionLabel.textContent = mission.title + ' (+ ' + mission.reward + ' EC)';
+      // store temporary selected mission
+      sessionStorage.setItem('ecocoin_selected_mission', missionId);
+      // open file chooser
+      document.getElementById('fileInput').click();
+    };
+
+    // file chooser
+    const fileInput = document.getElementById('fileInput');
+    let selectedFileDataURL = null;
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt){
+        selectedFileDataURL = evt.target.result;
+        uploadPreview.innerHTML = '<img src="'+selectedFileDataURL+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px" alt="preview">';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // submit proof
+    document.getElementById('submitProofBtn').addEventListener('click', ()=>{
+      const missionId = sessionStorage.getItem('ecocoin_selected_mission');
+      if(!missionId){
+        alert('먼저 미션을 선택하세요. "인증하기" 버튼을 눌러주세요.');
+        return;
+      }
+      if(!selectedFileDataURL){
+        alert('사진을 선택해 주세요.');
+        return;
+      }
+
+      // create proof object
+      const mission = MISSIONS[missionId];
+      const proof = {
+        id: 'p_' + Date.now(),
+        missionId: missionId,
+        fileDataURL: selectedFileDataURL,
+        timestamp: Date.now(),
+        pointsAwarded: mission.reward,
+        status: 'approved' // in demo, auto-approved
+      };
+
+      const user = getUser();
+      user.proofs.push(proof);
+      user.points = (user.points || 0) + mission.reward;
+      saveUser(user);
+      renderUser();
+      renderProofs();
+      // update leaderboard demo
+      addToLeaderboard(user.name, user.points);
+
+      // reset
+      sessionStorage.removeItem('ecocoin_selected_mission');
+      currentMissionLabel.textContent = '없음';
+      selectedFileDataURL = null;
+      fileInput.value = '';
+      uploadPreview.innerHTML = '미리보기';
+      alert('인증이 제출되어 ' + mission.reward + ' EC가 지급되었습니다. 축하해요 🌿');
+    });
+
+    // cancel proof
+    document.getElementById('cancelProofBtn').addEventListener('click', ()=>{
+      sessionStorage.removeItem('ecocoin_selected_mission');
+      currentMissionLabel.textContent = '없음';
+      selectedFileDataURL = null;
+      fileInput.value = '';
+      uploadPreview.innerHTML = '미리보기';
+    });
+
+    // redeem function (shop)
+    function redeem(title, cost){
+      const user = getUser();
+      if(user.points >= cost){
+        if(confirm(title + '을(를) ' + cost + ' EC로 교환하시겠어요?')){
+          user.points -= cost;
+          // record as proof-like redemption (demo)
+          user.proofs.push({
+            id: 'redeem_' + Date.now(),
+            missionId: 'redeem',
+            title: title,
+            timestamp: Date.now(),
+            pointsAwarded: -cost,
+            status:'redeemed'
+          });
+          saveUser(user);
+          renderUser();
+          renderProofs();
+          alert('교환이 완료되었습니다. (데모 처리) 감사합니다!');
+          // update leaderboard demo
+          addToLeaderboard(user.name, user.points);
+        }
+      } else {
+        alert('포인트가 부족합니다. 더 많은 미션을 수행해보세요!');
+      }
+    }
+    window.redeem = redeem;
+
+    // user storage helpers
+    function getUser(){
+      const raw = localStorage.getItem(LS_KEY);
+      if(!raw) {
+        localStorage.setItem(LS_KEY, JSON.stringify(DEFAULT_USER));
+        return JSON.parse(JSON.stringify(DEFAULT_USER));
+      }
+      try {
+        return JSON.parse(raw);
+      } catch(e){
+        localStorage.setItem(LS_KEY, JSON.stringify(DEFAULT_USER));
+        return JSON.parse(JSON.stringify(DEFAULT_USER));
+      }
+    }
+    function saveUser(u){
+      localStorage.setItem(LS_KEY, JSON.stringify(u));
+    }
+
+    // render functions
+    function renderUser(){
+      const u = getUser();
+      userNameEl.textContent = u.name || '손님';
+      avatarEl.textContent = (u.name && u.name.length ? u.name[0] : 'E');
+      pointCountEl.textContent = (u.points || 0);
+      const progress = Math.min(100, Math.floor(((u.points||0) % 50) / 50 * 100));
+      progressFillEl.style.width = progress + '%';
+      const left = 50 - ((u.points||0) % 50);
+      nextGoalEl.textContent = '다음 레벨까지 ' + left + '코인';
+      // level label
+      const level = Math.floor((u.points || 0) / 50);
+      const labels = ['새로운 에코니스트','초록빛 활동가','에코 챔피언','소풍하는 숲지기','녹색 전도사'];
+      const label = labels[Math.min(labels.length-1, level)];
+      document.getElementById('userLevel').textContent = label;
+    }
+
+    function renderProofs(){
+      const u = getUser();
+      if(!u.proofs || u.proofs.length === 0){
+        proofList.innerHTML = '아직 인증 기록이 없습니다.';
+        return;
+      }
+      // render latest 6
+      const latest = u.proofs.slice().reverse().slice(0,6);
+      proofList.innerHTML = '';
+      latest.forEach(p => {
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.gap = '10px';
+        wrapper.style.alignItems = 'center';
+        wrapper.style.marginTop = '10px';
+        wrapper.innerHTML = `
+          <div style="width:56px;height:42px;border-radius:8px;overflow:hidden;border:1px solid rgba(31,44,49,0.03)">
+            ${p.fileDataURL ? '<img src="'+p.fileDataURL+'" style="width:100%;height:100%;object-fit:cover" alt="proof">' : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">이미지</div>'}
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:700">${p.title || MISSIONS[p.missionId]?.title || '리워드/교환'}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">${new Date(p.timestamp).toLocaleString()} · ${p.pointsAwarded > 0 ? '+'+p.pointsAwarded+' EC' : p.pointsAwarded + ' EC'}</div>
+          </div>
+          <div style="font-weight:800;color:${p.pointsAwarded>0? '#2E7D50':'#B04545'}">${p.pointsAwarded>0? '+'+p.pointsAwarded : p.pointsAwarded}</div>
+        `;
+        proofList.appendChild(wrapper);
+      });
+    }
+
+    // Leaderboard (demo local)
+    function getLeaderboard(){
+      try {
+        const raw = localStorage.getItem(LS_LEADER);
+        if(!raw) return [];
+        return JSON.parse(raw);
+      } catch(e){ return []; }
+    }
+    function setLeaderboard(arr){
+      localStorage.setItem(LS_LEADER, JSON.stringify(arr));
+    }
+    function addToLeaderboard(name, points){
+      if(!name) return;
+      let arr = getLeaderboard();
+      // find if exists
+      const found = arr.find(x=>x.name === name);
+      if(found) found.points = points;
+      else arr.push({name, points});
+      // keep top 10 sorted
+      arr = arr.sort((a,b)=>b.points-a.points).slice(0,10);
+      setLeaderboard(arr);
+      renderLeaderboard();
+    }
+    function renderLeaderboard(){
+      const arr = getLeaderboard();
+      leaderboardList.innerHTML = '';
+      if(arr.length === 0){
+        leaderboardList.innerHTML = '<div class="small-muted">아직 활동한 사용자가 없습니다.</div>';
+        return;
+      }
+      arr.forEach((u, idx) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.style.marginTop = '8px';
+        row.innerHTML = `
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="rank-badge">${idx+1}</div>
+            <div>
+              <div style="font-weight:700">${u.name}</div>
+              <div style="font-size:12px;color:var(--muted)">${u.points} EC</div>
+            </div>
+          </div>
+          <div style="font-weight:700">${u.points} EC</div>
+        `;
+        leaderboardList.appendChild(row);
+      });
+    }
+
+    // init: if no user, ask for name once
+    function init(){
+      // ensure at least default user exists
+      const u = getUser();
+      // if first time (name is default '손님'), you can keep as is.
+      // Render
+      renderUser();
+      renderProofs();
+      renderLeaderboard();
+
+      // small demo seed for leaderboard
+      if(getLeaderboard().length === 0){
+        const demo = [
+          {name:'은지 김', points: 136},
+          {name:'지훈', points: 88},
+          {name:'민서', points: 64}
+        ];
+        setLeaderboard(demo);
+        renderLeaderboard();
+      }
+
+      // quick hint
+      setTimeout(()=> {
+        // only show if name default
+        const u2 = getUser();
+        if(u2.name === '손님') {
+          // polite prompt but non-blocking
+          // keep it small so not annoying
+          console.log('Tip: 우측 상단 "로그인 / 사용자 설정"에서 이름을 설정할 수 있어요.');
+        }
+      }, 700);
+    }
+
+    // start
+    init();
+
+    // small accessibility: pressing Enter after choosing file triggers submit
+    uploadPreview.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') document.getElementById('submitProofBtn').click(); });
+
+  </script>
+</body>
+</html>
